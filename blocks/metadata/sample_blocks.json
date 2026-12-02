@@ -1,0 +1,314 @@
+[
+  {
+    "id": "blk-door-090",
+    "name_ar": "باب مفرد 90 سم",
+    "name_en": "Single door 900",
+    "category": "doors",
+    "tags": [
+      "باب",
+      "door"
+    ],
+    "is_free": true,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-door-090.dwg",
+    "preview": "blocks/previews/blk-door-090.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  },
+  {
+    "id": "blk-win-120",
+    "name_ar": "نافذة منزلقة 120 سم",
+    "name_en": "Sliding window 1200",
+    "category": "windows",
+    "tags": [
+      "نافذة",
+      "window"
+    ],
+    "is_free": true,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-win-120.dwg",
+    "preview": "blocks/previews/blk-win-120.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  },
+  {
+    "id": "blk-bed-queen",
+    "name_ar": "سرير مزدوج",
+    "name_en": "Queen bed",
+    "category": "furniture",
+    "tags": [
+      "سرير",
+      "غرفة نوم"
+    ],
+    "is_free": true,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-bed-queen.dwg",
+    "preview": "blocks/previews/blk-bed-queen.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  },
+  {
+    "id": "blk-sofa-3",
+    "name_ar": "أريكة ثلاثية",
+    "name_en": "3-seat sofa",
+    "category": "furniture",
+    "tags": [
+      "أريكة",
+      "معيشة"
+    ],
+    "is_free": false,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-sofa-3.dwg",
+    "preview": "blocks/previews/blk-sofa-3.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  },
+  {
+    "id": "blk-wc-01",
+    "name_ar": "مرحاض معلق",
+    "name_en": "Wall-hung WC",
+    "category": "sanitary",
+    "tags": [
+      "حمام",
+      "wc"
+    ],
+    "is_free": true,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-wc-01.dwg",
+    "preview": "blocks/previews/blk-wc-01.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  },
+  {
+    "id": "blk-stair-u",
+    "name_ar": "سلم على شكل U",
+    "name_en": "U-shaped stair",
+    "category": "stairs",
+    "tags": [
+      "سلم",
+      "درج"
+    ],
+    "is_free": false,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-stair-u.dwg",
+    "preview": "blocks/previews/blk-stair-u.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  },
+  {
+    "id": "blk-ramp-01",
+    "name_ar": "منحدر وصول",
+    "name_en": "Access ramp",
+    "category": "ramps",
+    "tags": [
+      "منحدر",
+      "وصول"
+    ],
+    "is_free": false,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-ramp-01.dwg",
+    "preview": "blocks/previews/blk-ramp-01.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  },
+  {
+    "id": "blk-north-01",
+    "name_ar": "رمز اتجاه الشمال",
+    "name_en": "North arrow",
+    "category": "symbols",
+    "tags": [
+      "رمز",
+      "شمال"
+    ],
+    "is_free": true,
+    "unit": "mm",
+    "insertion_point": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "source_file": "blocks/source/blk-north-01.dwg",
+    "preview": "blocks/previews/blk-north-01.png",
+    "license": "PENDING-REVIEW",
+    "software": "AutoCAD",
+    "min_version": "2018",
+    "views": [
+      "Plan",
+      "Elevation",
+      "Section"
+    ],
+    "actions": [
+      "stretch",
+      "move",
+      "rotate",
+      "flip",
+      "visibility"
+    ],
+    "version": "0.1.0",
+    "tests": {
+      "verified_in_autocad": false
+    },
+    "status": "metadata-only"
+  }
+]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساعد المهندس</title>
+<link rel="icon" href="branding/favicon.ico"><link rel="apple-touch-icon" href="branding/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="مساعد المهندس"><meta property="og:image" content="branding/og-image.jpg">
+<style>
+:root{--navy:#24384c;--orange:#ffa000;--bg:#f7f9fb}
+body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--navy)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:3px solid var(--orange)}
+header img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #ddd}
+main{max-width:900px;margin:auto;padding:16px}
+input,select{font:inherit;padding:10px;border:1px solid #9aa7b4;border-radius:8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar input{flex:1;min-width:180px}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+li button{width:100%;text-align:start;font:inherit;color:inherit;background:#fff;border:1px solid #dde3e9;border-radius:12px;padding:14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--orange)}
+bdi{display:block;color:#5b6b7b}dialog{border:0;border-radius:12px;max-width:90vw;min-width:280px}
+</style>
+</head>
+<body>
+<header><h1>مساعد المهندس</h1><img src="branding/profile-default.jpg" alt="الصورة الشخصية الافتراضية"></header>
+<main>
+<div class="bar">
+  <input id="q" type="search" placeholder="ابحث عن بلوك" aria-label="ابحث عن بلوك">
+  <select id="cat" aria-label="التصنيف"><option value="">الكل</option><option value="doors">أبواب</option><option value="windows">نوافذ</option><option value="furniture">أثاث</option><option value="sanitary">صحية</option><option value="stairs">سلالم</option><option value="ramps">منحدرات</option><option value="symbols">رموز</option></select>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<ul id="list"></ul>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div><form method="dialog"><button>إغلاق</button></form></dialog>
+</main>
+<script>
+const API = "http://localhost:8000/api/v1";
+const $ = id => document.getElementById(id);
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text}); // لا نستخدم innerHTML
+let seq = 0, timer;
+async function load() {
+  const mine = ++seq, p = new URLSearchParams({page_size: 100, q: $("q").value, category: $("cat").value});
+  $("status").textContent = "جارٍ التحميل…"; $("list").replaceChildren();
+  try {
+    const r = await fetch(`${API}/blocks?${p}`, {signal: AbortSignal.timeout(10000)});
+    if (!r.ok) throw new Error();
+    const data = await r.json();
+    if (mine !== seq) return;
+    $("status").textContent = data.total ? `${data.total} نتيجة` : "لا توجد نتائج مطابقة";
+    for (const b of data.items) {
+      const btn = el("button", ""); btn.append(el("strong", b.name_ar), el("bdi", b.name_en), el("span", b.is_free ? "مجاني" : "مدفوع"));
+      btn.onclick = () => {
+        $("dt").textContent = b.name_ar;
+        $("db").replaceChildren(...[`المعرف: ${b.id}`, `الحالات: ${b.views.join(" / ")}`, `الوحدة: ${b.unit}`, `الترخيص: ${b.license}`].map(t => el("p", t)));
+        $("dlg").showModal();
+      };
+      const li = el("li", ""); li.append(btn); $("list").append(li);
+    }
+  } catch { if (mine === seq) $("status").textContent = "تعذر الاتصال بالخادم. تأكد من تشغيله ثم حدّث الصفحة."; }
+}
+$("q").oninput = () => { clearTimeout(timer); timer = setTimeout(load, 300); };
+$("cat").onchange = load;
+load();
+</script>
+</body>
+</html>

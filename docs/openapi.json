@@ -1,0 +1,1150 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Muhandis Assistant API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "register",
+        "responses": {
+          "201": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "refresh",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Refresh"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": {
+          "204": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Refresh"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/blocks": {
+      "get": {
+        "operationId": "blocks",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/blocks/{id}": {
+      "get": {
+        "operationId": "block",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/blocks/{id}/download": {
+      "post": {
+        "operationId": "download",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates": {
+      "get": {
+        "operationId": "templates",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/calculators": {
+      "get": {
+        "operationId": "calculators",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calculators/{id}": {
+      "post": {
+        "operationId": "compute",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Area"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Slope"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Units"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Finishes"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Load"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects": {
+      "post": {
+        "operationId": "create_project",
+        "responses": {
+          "201": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Project"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/assets/presign": {
+      "post": {
+        "operationId": "presign_asset",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Presign"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/publish": {
+      "post": {
+        "operationId": "publish",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Publish"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portfolios/{username}": {
+      "get": {
+        "operationId": "portfolio",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/ai/requests": {
+      "post": {
+        "operationId": "ai_create",
+        "responses": {
+          "202": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIReq"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ai/requests/{id}": {
+      "get": {
+        "operationId": "ai_get",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/community/posts": {
+      "post": {
+        "operationId": "create_post",
+        "responses": {
+          "201": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Post"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports": {
+      "post": {
+        "operationId": "create_report",
+        "responses": {
+          "201": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Report"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me/usage": {
+      "get": {
+        "operationId": "usage",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/subscriptions/checkout": {
+      "post": {
+        "operationId": "checkout",
+        "responses": {
+          "501": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Checkout"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/webhooks/payments": {
+      "post": {
+        "operationId": "webhook",
+        "responses": {
+          "200": {
+            "description": "الاستجابة"
+          },
+          "default": {
+            "description": "خطأ موحد",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {}
+            }
+          }
+        }
+      },
+      "Register": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "maxLength": 254,
+                "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "pattern": "^\\+[1-9]\\d{7,14}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Phone"
+          },
+          "username": {
+            "pattern": "^[a-z0-9_]{3,30}$",
+            "title": "Username",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 128,
+            "minLength": 10,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "Register",
+        "type": "object"
+      },
+      "Login": {
+        "additionalProperties": false,
+        "properties": {
+          "identifier": {
+            "maxLength": 254,
+            "title": "Identifier",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 128,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "password"
+        ],
+        "title": "Login",
+        "type": "object"
+      },
+      "Refresh": {
+        "additionalProperties": false,
+        "properties": {
+          "refresh_token": {
+            "maxLength": 200,
+            "title": "Refresh Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "refresh_token"
+        ],
+        "title": "Refresh",
+        "type": "object"
+      },
+      "Area": {
+        "additionalProperties": false,
+        "properties": {
+          "length_m": {
+            "exclusiveMinimum": 0,
+            "maximum": 10000,
+            "title": "Length M",
+            "type": "number"
+          },
+          "width_m": {
+            "exclusiveMinimum": 0,
+            "maximum": 10000,
+            "title": "Width M",
+            "type": "number"
+          }
+        },
+        "required": [
+          "length_m",
+          "width_m"
+        ],
+        "title": "Area",
+        "type": "object"
+      },
+      "Slope": {
+        "additionalProperties": false,
+        "properties": {
+          "rise_m": {
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Rise M",
+            "type": "number"
+          },
+          "run_m": {
+            "exclusiveMinimum": 0,
+            "maximum": 10000,
+            "title": "Run M",
+            "type": "number"
+          }
+        },
+        "required": [
+          "rise_m",
+          "run_m"
+        ],
+        "title": "Slope",
+        "type": "object"
+      },
+      "Units": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "title": "Value",
+            "type": "number"
+          },
+          "from_unit": {
+            "pattern": "^(mm|cm|m|in|ft)$",
+            "title": "From Unit",
+            "type": "string"
+          },
+          "to_unit": {
+            "pattern": "^(mm|cm|m|in|ft)$",
+            "title": "To Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "from_unit",
+          "to_unit"
+        ],
+        "title": "Units",
+        "type": "object"
+      },
+      "Finishes": {
+        "additionalProperties": false,
+        "properties": {
+          "area_m2": {
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Area M2",
+            "type": "number"
+          },
+          "coverage_m2_per_unit": {
+            "exclusiveMinimum": 0,
+            "title": "Coverage M2 Per Unit",
+            "type": "number"
+          },
+          "coats": {
+            "default": 1,
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Coats",
+            "type": "integer"
+          },
+          "waste_percent": {
+            "default": 10,
+            "maximum": 50,
+            "minimum": 0,
+            "title": "Waste Percent",
+            "type": "number"
+          }
+        },
+        "required": [
+          "area_m2",
+          "coverage_m2_per_unit"
+        ],
+        "title": "Finishes",
+        "type": "object"
+      },
+      "Load": {
+        "additionalProperties": false,
+        "properties": {
+          "area_m2": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000.0,
+            "title": "Area M2",
+            "type": "number"
+          },
+          "dead_kn_m2": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Dead Kn M2",
+            "type": "number"
+          },
+          "live_kn_m2": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Live Kn M2",
+            "type": "number"
+          }
+        },
+        "required": [
+          "area_m2",
+          "dead_kn_m2",
+          "live_kn_m2"
+        ],
+        "title": "Load",
+        "type": "object"
+      },
+      "Project": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Title",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Project",
+        "type": "object"
+      },
+      "Presign": {
+        "additionalProperties": false,
+        "properties": {
+          "filename": {
+            "maxLength": 200,
+            "title": "Filename",
+            "type": "string"
+          },
+          "content_type": {
+            "title": "Content Type",
+            "type": "string"
+          },
+          "bytes": {
+            "exclusiveMinimum": 0,
+            "maximum": 20971520,
+            "title": "Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "filename",
+          "content_type",
+          "bytes"
+        ],
+        "title": "Presign",
+        "type": "object"
+      },
+      "Publish": {
+        "additionalProperties": false,
+        "properties": {
+          "visibility": {
+            "pattern": "^(private|public)$",
+            "title": "Visibility",
+            "type": "string"
+          }
+        },
+        "required": [
+          "visibility"
+        ],
+        "title": "Publish",
+        "type": "object"
+      },
+      "AIReq": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "pattern": "^(sketch|lighting_materials|plan_review)$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 4000,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "external_processing_consent": {
+            "title": "External Processing Consent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "description",
+          "external_processing_consent"
+        ],
+        "title": "AIReq",
+        "type": "object"
+      },
+      "Post": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "maxLength": 2000,
+            "minLength": 2,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "Post",
+        "type": "object"
+      },
+      "Report": {
+        "additionalProperties": false,
+        "properties": {
+          "target_type": {
+            "pattern": "^(post|comment|block|user)$",
+            "title": "Target Type",
+            "type": "string"
+          },
+          "target_id": {
+            "maxLength": 64,
+            "title": "Target Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_type",
+          "target_id",
+          "reason"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "Checkout": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "pattern": "^(student|pro)$",
+            "title": "Plan",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "title": "Checkout",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
